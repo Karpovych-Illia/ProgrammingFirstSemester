@@ -7,22 +7,21 @@
 Окремі за логікою функції мають бути розбиті на окремі файли. Залити до 25 жовтня
 """
 
-from ingradiens import create_ingredient_pool  # функція створення списку інгредієнтів
-from potions import create_potion_pool  # функція створення списку зілль
+from ingradiens import create_ingredient_pool
+from potions import create_potion_pool
 from game import game_loop  # головний цикл гри
 
 
 def main():  # головна функція програми
-    try:  # пробуємо виконати код
+    try:
         ingredient_pool = create_ingredient_pool()  # створюємо 200 інгредієнтів
         potion_pool = create_potion_pool()  # створюємо 50 зілль
-        print("Ти алхімік. Назбирай золото, варячи й продаючи зілля!")  # вступний текст
-        game_loop(ingredient_pool, potion_pool)  # запускаємо гру
+        print("Ти алхімік. Назбирай золото, варячи й продаючи зілля!")
+        game_loop(ingredient_pool, potion_pool)
     except KeyboardInterrupt:  # якщо гравець натиснув Ctrl+C
-        print("\nГру перервано.")  # ввічливо виходимо
+        print("\nГру перервано.")
     except Exception as e:  # будь-яка інша помилка
-        print("Критична помилка:", e)  # виводимо повідомлення про помилку
+        print("Критична помилка:", e)
 
-
-if __name__ == "__main__":  # перевірка: файл запущено напряму, а не імпортовано
-    main()  # тоді запускаємо головну функцію
+if __name__ == "__main__":
+    main()
